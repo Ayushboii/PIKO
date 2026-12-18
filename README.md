@@ -74,7 +74,7 @@ No subscriptions. No advertisements. Zero telemetry, crash reporters, or third-p
     </tr>
     <tr>
       <td width="33%" align="center">
-        <img src="assets/screenshots/artist_screen.png" alt="Artist Header" width="100%" style="border-radius: 16px;" /><br />
+        <img src="assets/screenshots/artist_screenn.png" alt="Artist Header" width="100%" style="border-radius: 16px;" /><br />
         <sub><b>Immersive Artist Poster</b></sub>
       </td>
       <td width="33%" align="center">
