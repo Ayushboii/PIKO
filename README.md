@@ -82,7 +82,7 @@ No subscriptions. No advertisements. Zero telemetry, crash reporters, or third-p
         <sub><b>Telegram-Style Morphing</b></sub>
       </td>
       <td width="33%" align="center">
-        <img src="assets/screenshots/main_screen.png" alt="Home Screen" width="100%" style="border-radius: 16px;" /><br />
+        <img src="assets/screenshots/main_screenn.png" alt="Home Screen" width="100%" style="border-radius: 16px;" /><br />
         <sub><b>Home (Quick Picks & YDS)</b></sub>
       </td>
     </tr>
