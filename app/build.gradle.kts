@@ -47,12 +47,12 @@ val isCanary = findProperty("canary")?.toString()?.toBoolean() == true
 
 android {
     namespace = "moe.rukamori.archivetune"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
     applicationId = "com.ayushboii.piko"
         minSdk = 26
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 9
         versionName = "1.2.0-RC.4"
 
