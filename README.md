@@ -107,11 +107,6 @@ No subscriptions. No advertisements. Zero telemetry, crash reporters, or third-p
 
 </table>
 
-### 🎬 Feature Walkthrough
-
-https://github.com/user-attachments/assets/d363db0c-522b-4694-bd19-0dd9155ca240
-
-
 ---
 
 ## ✨ Key Features
@@ -277,8 +272,8 @@ Contributions make open-source projects thrive! Whether you are fixing bugs, pro
 ### 👥 Contributors
 
 <div align="center">
-  <a href="https://github.com/AyushBoii/PIKO/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=AyushBoii/PIKO" alt="Contributors" />
+  <a href="https://github.com/AyushBoii/PIKO/graphhs/contributors">
+    <img src="https://contrib.rocks/image?repo=AyushBoiiii/PIKO" alt="Contributors" />
   </a>
 </div>
 
