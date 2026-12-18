@@ -55,10 +55,18 @@ jobs:
             echo "Universal release APK was not produced."
             exit 1
           fi
-          version="$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)"/\1/p' app/build.gradle.kts | head -n 1)"
+          version="$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)"/\1/p' app/build.gradle.kts | tr -d '\r' | head -n 1)"
           cp "$apk" app-gms-mobile-universal-release.apk
           tag="piko-${version}-build-${GITHUB_RUN_NUMBER}"
           gh release create "$tag" app-gms-mobile-universal-release.apk#app-gms-mobile-universal-release.apk \
             --title "PIKO ${version}" \
             --notes "PIKO universal Android release." \
             --latest
+      - name: Preserve APK as a workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: piko-gms-mobile-universal-release
+          path: app-gms-mobile-universal-release.apk
+          if-no-files-found: ignore
+          retention-days: 14
