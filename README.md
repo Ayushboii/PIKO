@@ -68,7 +68,7 @@ No subscriptions. No advertisements. Zero telemetry, crash reporters, or third-p
         <sub><b>3-Tier Synced Lyrics</b></sub>
       </td>
       <td width="33%" align="center">
-        <img src="assets/screenshots/queue.png" alt="Queue Management" width="100%" style="border-radius: 16px;" /><br />
+        <img src="assets/screenshots/queuee.png" alt="Queue Management" width="100%" style="border-radius: 16px;" /><br />
         <sub><b>Queue</b></sub>
       </td>
     </tr>
@@ -82,7 +82,7 @@ No subscriptions. No advertisements. Zero telemetry, crash reporters, or third-p
         <sub><b>Telegram-Style Morphing</b></sub>
       </td>
       <td width="33%" align="center">
-        <img src="assets/screenshots/main_screen.png" alt="Home Screen" width="100%" style="border-radius: 16px;" /><br />
+        <img src="assets/screenshots/main_screenn.png" alt="Home Screen" width="100%" style="border-radius: 16px;" /><br />
         <sub><b>Home (Quick Picks & YDS)</b></sub>
       </td>
     </tr>
@@ -106,11 +106,6 @@ No subscriptions. No advertisements. Zero telemetry, crash reporters, or third-p
 ---
 
 </table>
-
-### 🎬 Feature Walkthrough
-
-https://github.com/user-attachments/assets/d363db0c-522b-4694-bd19-0dd9155ca240
-
 
 ---
 
@@ -277,8 +272,8 @@ Contributions make open-source projects thrive! Whether you are fixing bugs, pro
 ### 👥 Contributors
 
 <div align="center">
-  <a href="https://github.com/AyushBoii/PIKO/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=AyushBoii/PIKO" alt="Contributors" />
+  <a href="https://github.com/AyushBoii/PIKO/graphhs/contributors">
+    <img src="https://contrib.rocks/image?repo=AyushBoiiii/PIKO" alt="Contributors" />
   </a>
 </div>
 
