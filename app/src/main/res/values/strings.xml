@@ -850,10 +850,7 @@
     <string name="context_info">Contexts (comma-separated)</string>
     <string name="target_language">Target Language</string>
     <string name="close_dialog">Close</string>
-    <string name="support_development_title">Support development</string>
-    <string name="support_development_message">If %1$s is your go-to music player, consider supporting its development. You can star the project on GitHub or make a donation to help fuel new features and updates. Thanks for your support!</string>    <string name="later">Later</string>
-    <string name="support_development_donate">Donate to support development</string>
-    <string name="support_development_star">Star on GitHub</string>
+    <string name="later">Later</string>
     <string name="new_update_available">New update available</string>
     <string name="release_notes_unavailable">Release notes are unavailable</string>
     <string name="update_text">Update</string>
@@ -1037,7 +1034,6 @@
     <string name="onboarding_permission_app_installation_desc">Install downloaded APK updates from Piko.</string>
     <string name="onboarding_permission_bluetooth_scan_title">Bluetooth scan</string>
     <string name="onboarding_permission_bluetooth_scan_desc">Discover Cast and nearby playback devices.</string>
-    <string name="onboarding_community_github_desc">Star the repository and follow releases.</string>
     <string name="onboarding_community_discord_title">Join Discord</string>
     <string name="onboarding_community_telegram_title">Join Telegram</string>
     <string name="onboarding_community_telegram_desc">Chat with the community and get updates.</string>
