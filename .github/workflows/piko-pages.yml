@@ -1,0 +1,40 @@
+name: Deploy PIKO admin site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - admin/**
+      - admin-data/**
+      - .github/workflows/piko-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: piko-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v5
+      - name: Prepare admin site
+        run: |
+          mkdir -p public/admin public/admin-data
+          cp -R admin/. public/admin/
+          cp -R admin-data/. public/admin-data/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

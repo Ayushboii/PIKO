@@ -1,0 +1,64 @@
+name: Build PIKO APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: piko-apk-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: temurin
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platforms;android-37 build-tools;35.0.0 cmake;3.22.1'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Configure persistent APK signing key
+        env:
+          ANDROID_SIGNING_KEY: ${{ secrets.ANDROID_SIGNING_KEY }}
+          ALIAS: ${{ secrets.ALIAS }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ANDROID_SIGNING_KEY" ] || [ -z "$ALIAS" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "Set repository secrets ANDROID_SIGNING_KEY, ALIAS, STORE_PASSWORD, and KEY_PASSWORD before building."
+            exit 1
+          fi
+          mkdir -p app/keystore
+          printf '%s' "$ANDROID_SIGNING_KEY" | base64 --decode > app/keystore/release.keystore
+      - name: Build universal GMS release APK
+        run: sh gradlew :app:assembleGmsMobileUniversalRelease
+        env:
+          ALIAS: ${{ secrets.ALIAS }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      - name: Publish APK as latest PIKO release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          apk="$(find app/build/outputs/apk -type f -path '*/release/*' -name '*.apk' | head -n 1)"
+          if [ -z "$apk" ]; then
+            echo "Universal release APK was not produced."
+            exit 1
+          fi
+          version="$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)"/\1/p' app/build.gradle.kts | head -n 1)"
+          cp "$apk" app-gms-mobile-universal-release.apk
+          tag="piko-${version}-build-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" app-gms-mobile-universal-release.apk#app-gms-mobile-universal-release.apk \
+            --title "PIKO ${version}" \
+            --notes "PIKO universal Android release." \
+            --latest
