@@ -68,13 +68,13 @@ No subscriptions. No advertisements. Zero telemetry, crash reporters, or third-p
         <sub><b>3-Tier Synced Lyrics</b></sub>
       </td>
       <td width="33%" align="center">
-        <img src="assets/screenshots/queue.png" alt="Queue Management" width="100%" style="border-radius: 16px;" /><br />
+        <img src="assets/screenshots/queuee.png" alt="Queue Management" width="100%" style="border-radius: 16px;" /><br />
         <sub><b>Queue</b></sub>
       </td>
     </tr>
     <tr>
       <td width="33%" align="center">
-        <img src="assets/screenshots/artist_screenn.png" alt="Artist Header" width="100%" style="border-radius: 16px;" /><br />
+        <img src="assets/screenshots/artist_screen.png" alt="Artist Header" width="100%" style="border-radius: 16px;" /><br />
         <sub><b>Immersive Artist Poster</b></sub>
       </td>
       <td width="33%" align="center">
