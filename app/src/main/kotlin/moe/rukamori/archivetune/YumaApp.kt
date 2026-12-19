@@ -49,6 +49,7 @@ import moe.rukamori.archivetune.onboarding.OnboardingViewModel
 import moe.rukamori.archivetune.download.DownloadUtil
 import moe.rukamori.archivetune.playback.PlayerConnection
 import moe.rukamori.archivetune.ui.PlayerViewModel
+import moe.rukamori.archivetune.ui.access.RedeemAccessGateHost
 import moe.rukamori.archivetune.ui.component.BottomSheetPageState
 import moe.rukamori.archivetune.ui.component.MenuState
 import moe.rukamori.archivetune.ui.rememberDynamicThemeColor
@@ -213,62 +214,67 @@ fun YumaApp(
             systemBarController.setSystemBarAppearance(useDarkTheme)
         }
 
-        if (isOnboardingCompleted == null || !isReady) {
-            Box(
-                modifier =
-                    Modifier
-                        .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.surface),
-                contentAlignment = Alignment.Center,
-            ) {
-                LoadingIndicator()
+        val isOnboarding =
+            isOnboardingCompleted == false || activity.intent.getBooleanExtra("force_onboarding", false)
+
+        RedeemAccessGateHost(
+            context = activity.applicationContext,
+            isReady = isReady,
+            showAfterSplash = splashState.splashDone || isOnboarding,
+        ) {
+            if (isOnboardingCompleted == null || !isReady) {
+                Box(
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .background(MaterialTheme.colorScheme.surface),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    LoadingIndicator()
+                }
+            } else if (isOnboarding) {
+                OnboardingRoute(viewModel = onboardingViewModel)
+            } else {
+                ScaffoldShell(
+                    activity = activity,
+                    navController = navController,
+                    database = database,
+                    downloadUtil = downloadUtil,
+                    syncUtils = syncUtils,
+                    playerConnection = playerConnection,
+                    systemBarController = systemBarController,
+                    playerViewModel = playerViewModel,
+                    bottomSheetPageState = bottomSheetPageState,
+                    menuState = menuState,
+                    updateChannel = updateChannel,
+                    isHomeScreenVisible = isHomeScreenVisible,
+                    playerExpansionFraction = { playerExpansionFractionProvider() },
+                    onExpansionFraction = { playerExpansionFractionProvider = it },
+                    disableAnimations = disableAnimations,
+                    marqueeEnabled = marqueeEnabled,
+                    splashEnabled = splashState.splashEnabled,
+                    useDarkTheme = useDarkTheme,
+                    pureBlack = pureBlack,
+                    homeBackgroundStyle = effectiveHomeBackgroundStyle,
+                    homeBackgroundParallaxEnabled = homeBackgroundParallaxEnabled,
+                    homeBackgroundParallaxStrength = homeBackgroundParallaxStrength,
+                    homeBackgroundBrightness = homeBackgroundBrightness,
+                    contentAlpha = splashState.contentAlpha,
+                    contentMounted = splashState.contentMounted,
+                    contentVisible = splashState.contentVisible,
+                    onPrewarmStart = splashState.onPrewarmStart,
+                    onBurstStart = splashState.onBurstStart,
+                    splashDone = splashState.splashDone,
+                    onSplashDismiss = splashState.onSplashDismiss,
+                    pendingIntent = pendingIntent,
+                    onClearPendingIntent = onClearPendingIntent,
+                    pendingBackupRestoreUri = pendingBackupRestoreUri,
+                    onClearPendingBackupRestoreUri = onClearPendingBackupRestoreUri,
+                    aodModeLaunchRequestCount = aodModeLaunchRequestCount,
+                    onResetAodLaunchRequestCount = onResetAodLaunchRequestCount,
+                    onHandleIntent = onHandleIntent,
+                )
             }
-            return@ArchiveTuneTheme
         }
-
-        if (isOnboardingCompleted == false || activity.intent.getBooleanExtra("force_onboarding", false)) {
-            OnboardingRoute(viewModel = onboardingViewModel)
-            return@ArchiveTuneTheme
-        }
-
-        ScaffoldShell(
-            activity = activity,
-            navController = navController,
-            database = database,
-            downloadUtil = downloadUtil,
-            syncUtils = syncUtils,
-            playerConnection = playerConnection,
-            systemBarController = systemBarController,
-            playerViewModel = playerViewModel,
-            bottomSheetPageState = bottomSheetPageState,
-            menuState = menuState,
-            updateChannel = updateChannel,
-            isHomeScreenVisible = isHomeScreenVisible,
-            playerExpansionFraction = { playerExpansionFractionProvider() },
-            onExpansionFraction = { playerExpansionFractionProvider = it },
-            disableAnimations = disableAnimations,
-            marqueeEnabled = marqueeEnabled,
-            splashEnabled = splashState.splashEnabled,
-            useDarkTheme = useDarkTheme,
-            pureBlack = pureBlack,
-            homeBackgroundStyle = effectiveHomeBackgroundStyle,
-            homeBackgroundParallaxEnabled = homeBackgroundParallaxEnabled,
-            homeBackgroundParallaxStrength = homeBackgroundParallaxStrength,
-            homeBackgroundBrightness = homeBackgroundBrightness,
-            contentAlpha = splashState.contentAlpha,
-            contentMounted = splashState.contentMounted,
-            contentVisible = splashState.contentVisible,
-            onPrewarmStart = splashState.onPrewarmStart,
-            onBurstStart = splashState.onBurstStart,
-            splashDone = splashState.splashDone,
-            onSplashDismiss = splashState.onSplashDismiss,
-            pendingIntent = pendingIntent,
-            onClearPendingIntent = onClearPendingIntent,
-            pendingBackupRestoreUri = pendingBackupRestoreUri,
-            onClearPendingBackupRestoreUri = onClearPendingBackupRestoreUri,
-            aodModeLaunchRequestCount = aodModeLaunchRequestCount,
-            onResetAodLaunchRequestCount = onResetAodLaunchRequestCount,
-            onHandleIntent = onHandleIntent,
-        )
     }
 }
